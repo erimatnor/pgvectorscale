@@ -6,10 +6,6 @@ edition = "2021"
 [lib]
 crate-type = ["cdylib", "rlib"]
 
-[[bin]]
-name = "pgrx_embed_vectorscale"
-path = "./src/bin/pgrx_embed.rs"
-
 [features]
 default = ["pg18", "build_parallel"]
 pg14 = ["pgrx/pg14", "pgrx-tests/pg14"]
@@ -22,13 +18,12 @@ build_parallel = []
 
 [lints.rust]
 unexpected_cfgs = { level = "allow", check-cfg = [
-    'cfg(pgrx_embed)',
     'cfg(pg12)',
 ] }
 
 [dependencies]
 memoffset = "0.9.0"
-pgrx = "=0.16.1"
+pgrx = "=0.19.2"
 rkyv = { version = "0.7.43", features = ["validation"] }
 simdeez = { version = "1.0.8" }
 rand = { version = "0.8", features = ["small_rng"] }
@@ -39,8 +34,8 @@ once_cell = "1.20.1"
 lru = "0.14.0"
 
 [dev-dependencies]
-pgrx-tests = "=0.16.1"
-pgrx-pg-config = "=0.16.1"
+pgrx-tests = "=0.19.2"
+pgrx-pg-config = "=0.19.2"
 criterion = "0.5.1"
 tempfile = "3.15.0"
 
