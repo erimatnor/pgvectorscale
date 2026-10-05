@@ -110,6 +110,8 @@ pub unsafe extern "C-unwind" fn amoptions(
         opttype: pg_sys::relopt_type::Type,
         offset: i32,
     ) -> pg_sys::relopt_parse_elt {
+        // `isset_offset` exists only in PG18: it was added there and removed
+        // again in PG19.
         #[cfg(not(feature = "pg18"))]
         {
             pg_sys::relopt_parse_elt {
@@ -344,7 +346,7 @@ mod tests {
 
     #[pg_test]
     unsafe fn test_index_options_custom() -> spi::Result<()> {
-        Spi::run("CREATE TABLE test(encoding vector(3));
+        Spi::run("CREATE TABLE test(encoding vector(30));
         CREATE INDEX idxtest
                   ON test
                USING diskann(encoding)
@@ -368,7 +370,7 @@ mod tests {
 
     #[pg_test]
     unsafe fn test_index_options_custom_mem_optimized() -> spi::Result<()> {
-        Spi::run("CREATE TABLE test(encoding vector(3));
+        Spi::run("CREATE TABLE test(encoding vector(30));
         CREATE INDEX idxtest
                   ON test
                USING diskann(encoding)
